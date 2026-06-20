@@ -380,6 +380,123 @@ export const INDICES = [
       { ticker: "CBA.AX", name: "Commonwealth Bank",           sector: "Financials" },
     ],
   },
+
+  {
+    id: "etfs",
+    label: "Top ETFs",
+    flag: "📊",
+    region: "Global + India",
+    description: "Gold, Nifty, index-tracking, bond & commodity ETFs — India (NSE) + Global (NYSE/Nasdaq)",
+    sectors: ["All", "Gold", "Index", "India ETF", "Bonds", "Commodity", "Real Estate", "Tech", "Emerging"],
+    stocks: [
+      // ── 🇮🇳 Indian Gold ETFs (NSE) ──
+      { ticker: "GOLDBEES.NS",      name: "Nippon India Gold BeES ETF",       sector: "Gold" },
+      { ticker: "GOLDIETF.NS",      name: "ICICI Pru Gold ETF",               sector: "Gold" },
+      { ticker: "HDFCGOLDETF.NS",   name: "HDFC Gold ETF",                    sector: "Gold" },
+      { ticker: "SBIGETS.NS",       name: "SBI Gold ETF",                     sector: "Gold" },
+      { ticker: "AXISGOLD.NS",      name: "Axis Gold ETF",                    sector: "Gold" },
+      { ticker: "KOTAKGOLD.NS",     name: "Kotak Gold ETF",                   sector: "Gold" },
+      { ticker: "QGOLDHALF.NS",     name: "Quantum Gold Fund ETF",            sector: "Gold" },
+
+      // ── 🇮🇳 Indian Index ETFs (NSE) ──
+      { ticker: "NIFTYBEES.NS",     name: "Nippon India Nifty 50 BeES",       sector: "India ETF" },
+      { ticker: "JUNIORBEES.NS",    name: "Nippon India Nifty Next 50 BeES",  sector: "India ETF" },
+      { ticker: "BANKBEES.NS",      name: "Nippon India Bank BeES ETF",       sector: "India ETF" },
+      { ticker: "MOM100.NS",        name: "Nippon India Nifty Midcap 150",    sector: "India ETF" },
+      { ticker: "SETFNIFBK.NS",     name: "SBI ETF Nifty Bank",               sector: "India ETF" },
+      { ticker: "HDFCNIFETF.NS",    name: "HDFC Nifty 50 ETF",               sector: "India ETF" },
+      { ticker: "ICICINIFTY.NS",    name: "ICICI Pru Nifty 50 ETF",          sector: "India ETF" },
+      { ticker: "KOTAKNIFTY.NS",    name: "Kotak Nifty 50 ETF",              sector: "India ETF" },
+      { ticker: "NV20IETF.NS",      name: "Nippon India Nifty IT ETF",        sector: "India ETF" },
+      { ticker: "PSUBNKBEES.NS",    name: "Nippon India PSU Bank BeES",       sector: "India ETF" },
+      { ticker: "INFRABEES.NS",     name: "Nippon India Infra BeES ETF",      sector: "India ETF" },
+      { ticker: "PHARMABEES.NS",    name: "Nippon India Pharma BeES ETF",     sector: "India ETF" },
+      { ticker: "AUTOIETF.NS",      name: "Nippon India Auto ETF",            sector: "India ETF" },
+      { ticker: "CONSUMPTION.NS",   name: "Nippon India Consumption ETF",     sector: "India ETF" },
+      { ticker: "MAFANG.NS",        name: "Mirae Asset NYSE FANG+ ETF",       sector: "India ETF" },
+      { ticker: "MASPTOP50.NS",     name: "Mirae Asset S&P 500 Top 50 ETF",  sector: "India ETF" },
+      { ticker: "MONIFTY500.NS",    name: "Motilal Oswal Nifty 500 ETF",     sector: "India ETF" },
+      { ticker: "MOM50.NS",         name: "Motilal Oswal Nasdaq 100 ETF",    sector: "India ETF" },
+
+      // ── 🌍 Global Gold ETFs (NYSE) ──
+      { ticker: "GLD",    name: "SPDR Gold Shares",                  sector: "Gold" },
+      { ticker: "IAU",    name: "iShares Gold Trust",                sector: "Gold" },
+      { ticker: "SGOL",   name: "Aberdeen Physical Gold ETF",        sector: "Gold" },
+      { ticker: "GLDM",   name: "SPDR Gold MiniShares",             sector: "Gold" },
+      { ticker: "BAR",    name: "GraniteShares Gold Trust",          sector: "Gold" },
+      { ticker: "PHYS",   name: "Sprott Physical Gold Trust",        sector: "Gold" },
+      { ticker: "GDX",    name: "VanEck Gold Miners ETF",           sector: "Gold" },
+      { ticker: "GDXJ",   name: "VanEck Junior Gold Miners ETF",    sector: "Gold" },
+
+      // ── US Index ETFs ──
+      { ticker: "SPY",    name: "SPDR S&P 500 ETF Trust",           sector: "Index" },
+      { ticker: "VOO",    name: "Vanguard S&P 500 ETF",             sector: "Index" },
+      { ticker: "IVV",    name: "iShares Core S&P 500 ETF",         sector: "Index" },
+      { ticker: "QQQ",    name: "Invesco Nasdaq 100 ETF",           sector: "Index" },
+      { ticker: "QQQM",   name: "Invesco Nasdaq 100 ETF (Mini)",    sector: "Index" },
+      { ticker: "DIA",    name: "SPDR Dow Jones Industrial ETF",    sector: "Index" },
+      { ticker: "IWM",    name: "iShares Russell 2000 ETF",         sector: "Index" },
+      { ticker: "VTI",    name: "Vanguard Total Stock Market ETF",  sector: "Index" },
+      { ticker: "ITOT",   name: "iShares Core S&P Total US ETF",    sector: "Index" },
+      { ticker: "SCHB",   name: "Schwab US Broad Market ETF",       sector: "Index" },
+
+      // ── International Index ETFs ──
+      { ticker: "VEA",    name: "Vanguard FTSE Developed Mkts ETF", sector: "Index" },
+      { ticker: "IEFA",   name: "iShares Core MSCI EAFE ETF",       sector: "Index" },
+      { ticker: "VT",     name: "Vanguard Total World Stock ETF",   sector: "Index" },
+      { ticker: "ACWI",   name: "iShares MSCI ACWI ETF",            sector: "Index" },
+      { ticker: "EFA",    name: "iShares MSCI EAFE ETF",            sector: "Index" },
+      { ticker: "URTH",   name: "iShares MSCI World ETF",           sector: "Index" },
+
+      // ── Emerging Market ETFs ──
+      { ticker: "VWO",    name: "Vanguard FTSE Emerging Markets ETF",sector: "Emerging" },
+      { ticker: "EEM",    name: "iShares MSCI Emerging Markets ETF", sector: "Emerging" },
+      { ticker: "IEMG",   name: "iShares Core MSCI Emerging Mkts",  sector: "Emerging" },
+      { ticker: "INDA",   name: "iShares MSCI India ETF",            sector: "Emerging" },
+      { ticker: "INDY",   name: "iShares India 50 ETF",              sector: "Emerging" },
+      { ticker: "EWJ",    name: "iShares MSCI Japan ETF",            sector: "Emerging" },
+      { ticker: "FXI",    name: "iShares China Large-Cap ETF",       sector: "Emerging" },
+      { ticker: "KWEB",   name: "KraneShares CSI China Internet ETF",sector: "Emerging" },
+
+      // ── Bond ETFs ──
+      { ticker: "BND",    name: "Vanguard Total Bond Market ETF",   sector: "Bonds" },
+      { ticker: "AGG",    name: "iShares Core US Aggregate Bond",   sector: "Bonds" },
+      { ticker: "TLT",    name: "iShares 20+ Year Treasury Bond",   sector: "Bonds" },
+      { ticker: "IEF",    name: "iShares 7-10 Year Treasury Bond",  sector: "Bonds" },
+      { ticker: "SHY",    name: "iShares 1-3 Year Treasury Bond",   sector: "Bonds" },
+      { ticker: "LQD",    name: "iShares iBoxx Investment Grade",   sector: "Bonds" },
+      { ticker: "HYG",    name: "iShares iBoxx High Yield Corp",    sector: "Bonds" },
+      { ticker: "BNDX",   name: "Vanguard Total Intl Bond ETF",     sector: "Bonds" },
+      { ticker: "EMB",    name: "iShares JP Morgan EM Bond ETF",    sector: "Bonds" },
+      { ticker: "TIPS",   name: "iShares TIPS Bond ETF",            sector: "Bonds" },
+
+      // ── Commodity ETFs ──
+      { ticker: "SLV",    name: "iShares Silver Trust",             sector: "Commodity" },
+      { ticker: "PPLT",   name: "Aberdeen Physical Platinum ETF",   sector: "Commodity" },
+      { ticker: "USO",    name: "United States Oil Fund",           sector: "Commodity" },
+      { ticker: "UNG",    name: "United States Natural Gas Fund",   sector: "Commodity" },
+      { ticker: "DBC",    name: "Invesco DB Commodity Index ETF",   sector: "Commodity" },
+      { ticker: "GSG",    name: "iShares S&P GSCI Commodity ETF",  sector: "Commodity" },
+      { ticker: "PDBC",   name: "Invesco Optimum Yield Commodity",  sector: "Commodity" },
+      { ticker: "CPER",   name: "United States Copper Index Fund",  sector: "Commodity" },
+
+      // ── Real Estate ETFs ──
+      { ticker: "VNQ",    name: "Vanguard Real Estate ETF",         sector: "Real Estate" },
+      { ticker: "IYR",    name: "iShares US Real Estate ETF",       sector: "Real Estate" },
+      { ticker: "SCHH",   name: "Schwab US REIT ETF",               sector: "Real Estate" },
+      { ticker: "REM",    name: "iShares Mortgage Real Estate ETF", sector: "Real Estate" },
+      { ticker: "VNQI",   name: "Vanguard Global ex-US Real Est",   sector: "Real Estate" },
+
+      // ── Tech & Thematic ETFs ──
+      { ticker: "XLK",    name: "Technology Select Sector SPDR",    sector: "Tech" },
+      { ticker: "VGT",    name: "Vanguard Information Technology",  sector: "Tech" },
+      { ticker: "SOXX",   name: "iShares Semiconductor ETF",        sector: "Tech" },
+      { ticker: "SMH",    name: "VanEck Semiconductor ETF",         sector: "Tech" },
+      { ticker: "ARKK",   name: "ARK Innovation ETF",               sector: "Tech" },
+      { ticker: "CIBR",   name: "First Trust Cybersecurity ETF",    sector: "Tech" },
+      { ticker: "ROBO",   name: "Robo Global Robotics & AI ETF",   sector: "Tech" },
+    ],
+  },
 ];
 
 export const SECTOR_COLORS = {
@@ -403,4 +520,13 @@ export const SECTOR_COLORS = {
   Utilities:    "bg-lime-900/40 text-lime-300",
   Materials:    "bg-gray-700/60 text-gray-300",
   Mining:       "bg-stone-700/60 text-stone-300",
+  // ETF sectors
+  Gold:         "bg-yellow-900/50 text-yellow-300",
+  "India ETF":  "bg-orange-900/40 text-orange-200",
+  Index:        "bg-indigo-900/40 text-indigo-300",
+  Bonds:        "bg-sky-900/40 text-sky-300",
+  Commodity:    "bg-orange-900/50 text-orange-300",
+  "Real Estate":"bg-rose-900/40 text-rose-300",
+  Tech:         "bg-violet-900/40 text-violet-300",
+  Emerging:     "bg-emerald-900/40 text-emerald-300",
 };
