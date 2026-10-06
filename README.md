@@ -1,6 +1,6 @@
-# 200 DMA Screener
+# DMA Screener
 
-A free, real-time stock screener for Indian markets (Nifty 50) that identifies stocks trading below their 200-day moving average — with live prices, DMA gap analysis, sparkline charts, and the latest news per stock.
+A free, real-time stock screener for global indices that identifies stocks trading below their 50-, 100-, or 200-day moving average — with live prices, DMA gap analysis, sparkline charts, and the latest news per stock.
 
 **Completely free. No API keys. No login. No cost.**
 
@@ -8,7 +8,7 @@ A free, real-time stock screener for Indian markets (Nifty 50) that identifies s
 
 ## Features
 
-- Live 200 DMA filter — fetches 1 year of daily prices, calculates 200-day SMA in real time
+- Live 50, 100, and 200 DMA filters — fetches 1 year of daily prices and calculates each simple moving average in real time
 - Sparkline charts — 30-day price trend on every card
 - News per stock — click any card to pull latest headlines from Yahoo Finance
 - Sector filter — Banking, IT, Auto, Pharma, FMCG, Metal, Energy, Infra, Telecom

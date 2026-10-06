@@ -5,7 +5,7 @@ export default function Navbar() {
         <div className="w-8 h-8 bg-brand-red rounded-lg flex items-center justify-center text-white text-sm font-semibold">
           D
         </div>
-        <span className="text-base font-medium text-[#e8e6e1] tracking-tight">200 DMA</span>
+        <span className="text-base font-medium text-[#e8e6e1] tracking-tight">DMA Screener</span>
         <span className="badge bg-brand-red-bg text-brand-red-dark border border-brand-red/20">
           Bearish Screener
         </span>

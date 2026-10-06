@@ -21,11 +21,10 @@ export function useStockScreener() {
         const r = await fetchStockData(s);
         done++;
         setProgress(Math.round((done / stockList.length) * 100));
-        if (r && r.pctBelow < 0) results.push(r);
+        if (r) results.push(r);
       })
     );
 
-    results.sort((a, b) => a.pctBelow - b.pctBelow);
     setStocks(results);
     setLastUpdated(new Date());
     setLoading(false);

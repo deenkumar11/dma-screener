@@ -10,7 +10,7 @@ function StatBox({ label, value, sub, accent }) {
   );
 }
 
-export default function StatsRow({ stocks, loading, lastUpdated, totalCount, indexLabel }) {
+export default function StatsRow({ stocks, loading, lastUpdated, totalCount, indexLabel, dmaPeriod }) {
   const avg =
     stocks.length > 0
       ? (stocks.reduce((a, s) => a + s.pctBelow, 0) / stocks.length).toFixed(1)
@@ -23,7 +23,7 @@ export default function StatsRow({ stocks, loading, lastUpdated, totalCount, ind
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
       <StatBox
-        label="Below 200 DMA"
+        label={`Below ${dmaPeriod} DMA`}
         value={loading ? "…" : stocks.length}
         sub={`of ${totalCount} ${indexLabel} stocks`}
         accent

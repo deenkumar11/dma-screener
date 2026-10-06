@@ -71,11 +71,16 @@ export async function fetchStockData(stock) {
 
     const price = closes[closes.length - 1];
     const prev = closes[closes.length - 2];
-    const slice = closes.length >= 200 ? closes.slice(-200) : closes;
-    const dma200 = slice.reduce((a, b) => a + b, 0) / slice.length;
-    const dma50 = closes.slice(-50).reduce((a, b) => a + b, 0) / Math.min(closes.length, 50);
+    const average = (period) => closes.length >= period
+      ? closes.slice(-period).reduce((a, b) => a + b, 0) / period
+      : null;
+    const dma200 = average(200);
+    const dma100 = average(100);
+    const dma50 = average(50);
     const change = ((price - prev) / prev) * 100;
-    const pctBelow = ((price - dma200) / dma200) * 100;
+    const pctBelow200 = dma200 == null ? null : ((price - dma200) / dma200) * 100;
+    const pctBelow100 = dma100 == null ? null : ((price - dma100) / dma100) * 100;
+    const pctBelow50 = dma50 == null ? null : ((price - dma50) / dma50) * 100;
 
     const vols = r.indicators.quote[0].volume || [];
     const volume = vols[vols.length - 1] || 0;
@@ -85,7 +90,7 @@ export async function fetchStockData(stock) {
     const sparkline = recentCloses.map((c, i) => ({ i, v: c }));
 
     // currency is stored on each stock object
-    return { ...stock, price, prev, change, dma200, dma50, pctBelow, volume, avgVol, sparkline, currency };
+    return { ...stock, price, prev, change, dma200, dma100, dma50, pctBelow200, pctBelow100, pctBelow50, volume, avgVol, sparkline, currency };
   } catch {
     return null;
   }

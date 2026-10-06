@@ -39,7 +39,7 @@ function NewsItem({ item }) {
   );
 }
 
-export default function StockModal({ stock, onClose }) {
+export default function StockModal({ stock, dmaPeriod, onClose }) {
   const [news, setNews] = useState(null);
   const currency = stock.currency || "USD";
   const displayTicker = stock.ticker.replace(/\.(NS|L|T|SW|PA|DE|AX|TO)$/, "");
@@ -119,8 +119,8 @@ export default function StockModal({ stock, onClose }) {
           {/* DMA alert box */}
           <div className="bg-brand-red-bg border border-brand-red/20 rounded-xl p-4 mb-4">
             <p className="text-sm text-brand-red-dark leading-relaxed">
-              <span className="font-medium">{Math.abs(stock.pctBelow).toFixed(2)}% below 200 DMA</span> — trading
-              at {fmtPrice(stock.price, currency)} vs 200-day avg of {fmtPrice(stock.dma200, currency)}.
+              <span className="font-medium">{Math.abs(stock.pctBelow).toFixed(2)}% below {dmaPeriod} DMA</span> — trading
+              at {fmtPrice(stock.price, currency)} vs {dmaPeriod}-day avg of {fmtPrice(stock.dma, currency)}.
               The stock is in a technical downtrend.
             </p>
             <div className="mt-3 h-1.5 bg-red-200/30 rounded-full overflow-hidden">
@@ -131,8 +131,8 @@ export default function StockModal({ stock, onClose }) {
           {/* Key stats */}
           <div className="grid grid-cols-3 gap-2 mb-5">
             {[
-              ["200 DMA", fmtPrice(stock.dma200, currency)],
-              ["50 DMA",  fmtPrice(stock.dma50,  currency)],
+              [`${dmaPeriod} DMA`, fmtPrice(stock.dma, currency)],
+              [dmaPeriod === 50 ? "100 DMA" : "50 DMA", fmtPrice(stock[dmaPeriod === 50 ? "dma100" : "dma50"], currency)],
               ["Volume",  fmtVol(stock.volume, currency)],
             ].map(([label, val]) => (
               <div key={label} className="bg-[#0e0f11] rounded-lg px-3 py-2.5 text-center">
