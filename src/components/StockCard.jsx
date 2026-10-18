@@ -2,7 +2,7 @@ import { fmtPrice, fmt2, fmtVol } from "../utils/stock";
 import { SECTOR_COLORS } from "../data/indices";
 import Sparkline from "./Sparkline";
 
-export default function StockCard({ stock, dmaPeriod, onClick }) {
+export default function StockCard({ stock, onClick }) {
   const displayTicker = stock.ticker.replace(/\.(NS|L|T|SW|PA|DE|AX|TO)$/, "");
   const currency = stock.currency || "USD";
   const isNeg = stock.change < 0;
@@ -11,8 +11,18 @@ export default function StockCard({ stock, dmaPeriod, onClick }) {
   const sectorCls = SECTOR_COLORS[stock.sector] || "bg-gray-700/40 text-gray-300";
   const volRatio = stock.avgVol > 0 ? (stock.volume / stock.avgVol).toFixed(1) : "—";
 
+  const pe  = stock.trailingPE  != null ? stock.trailingPE.toFixed(1)  : "—";
+  const eps = stock.trailingEPS != null ? stock.trailingEPS.toFixed(2) : "—";
+
+  // PE colour signal: green = cheap (<15), amber = fair (15-25), red = expensive (>25)
+  const peColor = stock.trailingPE == null ? "text-[#888780]"
+    : stock.trailingPE < 15  ? "text-green-400"
+    : stock.trailingPE < 25  ? "text-amber-400"
+    : "text-red-400";
+
   return (
     <div className="card group" onClick={() => onClick(stock)}>
+      {/* Top row — ticker + price */}
       <div className="flex justify-between items-start mb-2">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -34,9 +44,10 @@ export default function StockCard({ stock, dmaPeriod, onClick }) {
         </div>
       </div>
 
+      {/* DMA bar */}
       <div className="mt-3">
         <div className="flex justify-between text-xs text-[#888780] mb-1.5">
-          <span>vs {dmaPeriod} DMA ({fmtPrice(stock.dma, currency)})</span>
+          <span>vs 200 DMA ({fmtPrice(stock.dma200, currency)})</span>
           <span className="text-red-400 font-medium">{Math.abs(stock.pctBelow).toFixed(1)}% below</span>
         </div>
         <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
@@ -47,15 +58,17 @@ export default function StockCard({ stock, dmaPeriod, onClick }) {
         </div>
       </div>
 
-      <div className="flex gap-4 mt-3 pt-3 border-t border-white/5">
+      {/* Stats row */}
+      <div className="flex gap-3 mt-3 pt-3 border-t border-white/5 flex-wrap">
         {[
-          [dmaPeriod === 50 ? "100 DMA" : "50 DMA", fmtPrice(stock[dmaPeriod === 50 ? "dma100" : "dma50"], currency)],
-          ["Volume", fmtVol(stock.volume, currency)],
-          ["Vol ratio", volRatio + (volRatio !== "—" ? "x" : "")],
-        ].map(([label, val]) => (
-          <div key={label}>
+          ["50 DMA",    fmtPrice(stock.dma50, currency),  "text-[#e8e6e1]"],
+          ["Vol ratio", volRatio + (volRatio !== "—" ? "x" : ""), "text-[#e8e6e1]"],
+          ["P/E",       pe,                                peColor],
+          ["EPS (TTM)", eps,                               "text-[#e8e6e1]"],
+        ].map(([label, val, color]) => (
+          <div key={label} className="flex-1 min-w-[48px]">
             <p className="text-[10px] text-[#5F5E5A] uppercase tracking-wider">{label}</p>
-            <p className="text-xs font-medium text-[#e8e6e1] mt-0.5">{val}</p>
+            <p className={`text-xs font-medium mt-0.5 ${color}`}>{val}</p>
           </div>
         ))}
       </div>
