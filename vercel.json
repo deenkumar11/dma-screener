@@ -1,8 +1,1 @@
-{
-  "routes": [
-    {
-      "src": "/api/chart/(.*)",
-      "dest": "/api/chart/[...ticker]"
-    }
-  ]
-}
+{}

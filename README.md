@@ -13,7 +13,7 @@ A free, real-time stock screener for global indices that identifies stocks tradi
 - News per stock — click any card to pull latest headlines from Yahoo Finance
 - Sector filter — Banking, IT, Auto, Pharma, FMCG, Metal, Energy, Infra, Telecom
 - Smart sorting — by % below DMA, daily change, price, or volume ratio
-- Progress loader — shows % fetched as all 40 stocks load in parallel
+- Progress loader — shows % fetched while the stocks load
 - Dark sleek UI — React 18 + Tailwind CSS v3
 
 ---
@@ -33,27 +33,20 @@ A free, real-time stock screener for global indices that identifies stocks tradi
 
 ```
 dma-screener/
+├── api/                    # Vercel serverless proxies to Yahoo Finance
+│   ├── _yahoo.js           # shared headers + crumb/cookie session
+│   ├── chart.js            # GET /api/chart?symbol=TCS.NS&interval=1d&range=1y
+│   ├── quote.js            # GET /api/quote?symbols=A,B,C  (P/E, EPS, mkt cap)
+│   └── search.js           # GET /api/search?q=...         (news)
 ├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── StatsRow.jsx
-│   │   ├── FiltersBar.jsx
-│   │   ├── StockCard.jsx
-│   │   ├── StockModal.jsx
-│   │   ├── Sparkline.jsx
-│   │   └── Loader.jsx
-│   ├── data/
-│   │   └── stocks.js           # Nifty 50 universe + sector colours
-│   ├── hooks/
-│   │   └── useStockScreener.js # Data fetching hook
-│   ├── utils/
-│   │   └── stock.js            # Yahoo Finance API + formatters
+│   ├── components/         # Navbar, IndexSelector, StatsRow, FiltersBar, StockCard, StockModal, ...
+│   ├── data/indices.js     # All indices, tickers, sectors, sector colours
+│   ├── hooks/useStockScreener.js
+│   ├── utils/stock.js      # fetching, SMA maths, formatters
 │   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── tailwind.config.js
-├── vite.config.js
-└── README.md
+│   └── main.jsx
+├── vite.config.js          # runs /api/*.js locally in dev, same as Vercel in prod
+└── vercel.json
 ```
 
 ---
@@ -66,7 +59,7 @@ npm install
 
 # Dev server
 npm run dev
-# → http://localhost:5173
+# → http://localhost:5173  (the /api routes run locally via a Vite plugin)
 
 # Production build
 npm run build
@@ -88,7 +81,7 @@ npm run build
 
 ## Adding More Stocks
 
-Edit `src/data/stocks.js`:
+Edit `src/data/indices.js`:
 ```js
 { ticker: "ADANIENT.NS", name: "Adani Enterprises", sector: "Infra" },
 ```

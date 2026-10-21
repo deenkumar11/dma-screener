@@ -50,7 +50,7 @@ export const INDICES = [
       { ticker: "BPCL.NS",       name: "BPCL",                        sector: "Energy" },
       { ticker: "GRASIM.NS",     name: "Grasim Industries",           sector: "Infra" },
       { ticker: "TATACONSUM.NS", name: "Tata Consumer Products",      sector: "FMCG" },
-      { ticker: "MM.NS",         name: "Mahindra & Mahindra",         sector: "Auto" },
+      { ticker: "M&M.NS",         name: "Mahindra & Mahindra",         sector: "Auto" },
       // ── Nifty 100 additional ──
       { ticker: "ADANIENT.NS",   name: "Adani Enterprises",           sector: "Infra" },
       { ticker: "ADANIPORTS.NS", name: "Adani Ports & SEZ",           sector: "Infra" },
@@ -111,7 +111,7 @@ export const INDICES = [
       { ticker: "VBL.NS",        name: "Varun Beverages",             sector: "FMCG" },
       { ticker: "VEDL.NS",       name: "Vedanta Ltd",                 sector: "Metal" },
       { ticker: "VOLTAS.NS",     name: "Voltas",                      sector: "Infra" },
-      { ticker: "ZOMATO.NS",     name: "Zomato",                      sector: "IT" },
+      { ticker: "ETERNAL.NS",    name: "Eternal (Zomato)",            sector: "IT" },
     ],
   },
 

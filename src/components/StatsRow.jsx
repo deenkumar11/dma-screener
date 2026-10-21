@@ -1,5 +1,3 @@
-import { fmtINR } from "../utils/stock";
-
 function StatBox({ label, value, sub, accent }) {
   return (
     <div className="stat-box">
@@ -15,7 +13,9 @@ export default function StatsRow({ stocks, loading, lastUpdated, totalCount, ind
     stocks.length > 0
       ? (stocks.reduce((a, s) => a + s.pctBelow, 0) / stocks.length).toFixed(1)
       : null;
-  const worst = stocks.length > 0 ? stocks[0] : null;
+  const worst = stocks.length > 0
+    ? stocks.reduce((m, s) => (s.pctBelow < m.pctBelow ? s : m), stocks[0])
+    : null;
   const updatedStr = lastUpdated
     ? lastUpdated.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
     : "—";
@@ -25,12 +25,12 @@ export default function StatsRow({ stocks, loading, lastUpdated, totalCount, ind
       <StatBox
         label={`Below ${dmaPeriod} DMA`}
         value={loading ? "…" : stocks.length}
-        sub={`of ${totalCount} ${indexLabel} stocks`}
+        sub={`of ${totalCount} ${indexLabel} stocks loaded`}
         accent
       />
       <StatBox
         label="Avg % below"
-        value={loading ? "…" : avg ? avg + "%" : "—"}
+        value={loading ? "…" : avg != null ? avg + "%" : "—"}
         sub="across screened stocks"
         accent
       />

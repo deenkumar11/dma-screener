@@ -10,7 +10,7 @@ import { useStockScreener } from "./hooks/useStockScreener";
 import { INDICES } from "./data/indices";
 
 export default function App() {
-  const { stocks, loading, progress, lastUpdated, load } = useStockScreener();
+  const { stocks, loading, progress, lastUpdated, failedCount, load } = useStockScreener();
   const [activeIndex, setActiveIndex] = useState(INDICES[0]);
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("All");
@@ -18,27 +18,41 @@ export default function App() {
   const [dmaPeriod, setDmaPeriod] = useState(200);
   const [selected, setSelected] = useState(null);
 
-  // Load stocks whenever active index changes
+  // Load stocks whenever the active index changes
   useEffect(() => {
-    setSector("All");
-    setSearch("");
     load(activeIndex.stocks);
-  }, [activeIndex.id]);
+  }, [activeIndex, load]);
 
   const handleIndexChange = (idx) => {
     setActiveIndex(idx);
+    setSector("All");
+    setSearch("");
     setSelected(null);
   };
 
-  const filtered = useMemo(() => {
-    const q = search.toLowerCase().trim();
-    return stocks
-      .map((stock) => ({
+  // Attach the selected period's DMA + gap to every stock
+  const withPeriod = useMemo(
+    () =>
+      stocks.map((stock) => ({
         ...stock,
         dma: stock[`dma${dmaPeriod}`],
         pctBelow: stock[`pctBelow${dmaPeriod}`],
-      }))
-      .filter((stock) => stock.dma != null && stock.pctBelow < 0)
+      })),
+    [stocks, dmaPeriod]
+  );
+
+  // Every stock below the chosen DMA, most beaten-down first (drives the stats row)
+  const screenedStocks = useMemo(
+    () =>
+      withPeriod
+        .filter((s) => s.dma != null && s.pctBelow != null && s.pctBelow < 0)
+        .sort((a, b) => a.pctBelow - b.pctBelow),
+    [withPeriod]
+  );
+
+  const filtered = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    return screenedStocks
       .filter((s) => {
         const matchQ = !q || s.name.toLowerCase().includes(q) || s.ticker.toLowerCase().includes(q);
         const matchS = sector === "All" || s.sector === sector;
@@ -51,10 +65,9 @@ export default function App() {
         if (sort === "volume") return (b.volume / (b.avgVol || 1)) - (a.volume / (a.avgVol || 1));
         return 0;
       });
-  }, [stocks, search, sector, sort, dmaPeriod]);
-  const screenedStocks = useMemo(() => stocks
-    .map((stock) => ({ ...stock, dma: stock[`dma${dmaPeriod}`], pctBelow: stock[`pctBelow${dmaPeriod}`] }))
-    .filter((stock) => stock.dma != null && stock.pctBelow < 0), [stocks, dmaPeriod]);
+  }, [screenedStocks, search, sector, sort]);
+
+  const loadFailed = !loading && stocks.length === 0 && failedCount > 0;
 
   return (
     <div className="min-h-screen bg-[#0e0f11]">
@@ -96,7 +109,7 @@ export default function App() {
           stocks={screenedStocks}
           loading={loading}
           lastUpdated={lastUpdated}
-          totalCount={activeIndex.stocks.length}
+          totalCount={stocks.length}
           indexLabel={activeIndex.label}
           dmaPeriod={dmaPeriod}
         />
@@ -114,14 +127,28 @@ export default function App() {
         {/* Stock grid */}
         {loading ? (
           <Loader progress={progress} dmaPeriod={dmaPeriod} />
+        ) : loadFailed ? (
+          <div className="flex flex-col items-center justify-center py-20 gap-3 text-[#888780]">
+            <p className="text-sm">Couldn't load market data for {activeIndex.label}.</p>
+            <p className="text-xs text-[#5F5E5A]">Yahoo Finance may be rate-limiting or unreachable. Try again in a moment.</p>
+            <button className="btn-ghost" onClick={() => load(activeIndex.stocks)}>Retry</button>
+          </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 gap-2 text-[#888780]">
             <svg className="w-8 h-8 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                 d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <p className="text-sm">No stocks in {activeIndex.label} are below {dmaPeriod} DMA right now</p>
-            <p className="text-xs text-[#5F5E5A]">All stocks are trading above their {dmaPeriod}-day moving average</p>
+            <p className="text-sm">
+              {screenedStocks.length === 0
+                ? `No stocks in ${activeIndex.label} are below ${dmaPeriod} DMA right now`
+                : "Nothing matches your filters"}
+            </p>
+            <p className="text-xs text-[#5F5E5A]">
+              {screenedStocks.length === 0
+                ? `All stocks are trading above their ${dmaPeriod}-day moving average`
+                : "No results match your search / sector filter"}
+            </p>
           </div>
         ) : (
           <>
@@ -144,7 +171,13 @@ export default function App() {
         </footer>
       </main>
 
-      {selected && <StockModal stock={{ ...selected, dma: selected[`dma${dmaPeriod}`], pctBelow: selected[`pctBelow${dmaPeriod}`] }} dmaPeriod={dmaPeriod} onClose={() => setSelected(null)} />}
+      {selected && (
+        <StockModal
+          stock={withPeriod.find((s) => s.ticker === selected.ticker) || selected}
+          dmaPeriod={dmaPeriod}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </div>
   );
 }

@@ -1,17 +1,27 @@
+import { BASE_HEADERS, getSession } from "./_yahoo.js";
+
+// GET /api/quote?symbols=TCS.NS,INFY.NS   (comma separated, batch friendly)
+async function callYahoo(params, s) {
+  const url = `https://query1.finance.yahoo.com/v7/finance/quote?${params}&crumb=${encodeURIComponent(s.crumb)}`;
+  return fetch(url, { headers: { ...BASE_HEADERS, Cookie: s.cookie } });
+}
+
 export default async function handler(req, res) {
   try {
-    const params = new URLSearchParams(req.query).toString();
-    const url = `https://query1.finance.yahoo.com/v7/finance/quote?${params}`;
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept": "application/json",
-        "Referer": "https://finance.yahoo.com/",
-      },
-    });
-    const data = await response.json();
+    const { symbols } = req.query;
+    if (!symbols) return res.status(400).json({ error: "Missing symbols" });
+    const params = new URLSearchParams({ symbols }).toString();
+
+    let s = await getSession();
+    let response = await callYahoo(params, s);
+    if (response.status === 401 || response.status === 403) {
+      s = await getSession(true); // crumb expired — refresh once
+      response = await callYahoo(params, s);
+    }
+    const data = await response.json().catch(() => ({}));
+
     res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Cache-Control", "s-maxage=900"); // cache 15 min — PE/EPS don't change often
+    res.setHeader("Cache-Control", "s-maxage=900"); // PE/EPS rarely change
     res.status(response.status).json(data);
   } catch (err) {
     res.status(500).json({ error: err.message });

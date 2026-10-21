@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { fmtPrice, fmt2, fmtVol, timeAgo, fetchStockNews, fetchFundamentals } from "../utils/stock";
+import { fmtPrice, fmt2, fmtVol, timeAgo, currencySymbol, fetchStockNews, fetchFundamentals } from "../utils/stock";
 import { SECTOR_COLORS } from "../data/indices";
 import Sparkline from "./Sparkline";
 
@@ -38,17 +38,18 @@ function NewsItem({ item }) {
 
 function fmtMarketCap(n, currency) {
   if (!n) return "—";
+  const sym = currencySymbol(currency).trim();
   if (currency === "INR") {
-    if (n >= 1e12) return "₹" + (n / 1e12).toFixed(2) + "T";
-    if (n >= 1e9)  return "₹" + (n / 1e9).toFixed(1) + "B";
-    return "₹" + (n / 1e7).toFixed(1) + "Cr";
+    if (n >= 1e12) return sym + (n / 1e12).toFixed(2) + "T";
+    if (n >= 1e7) return sym + (n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 0 }) + " Cr";
+    return sym + n.toLocaleString("en-IN");
   }
-  if (n >= 1e12) return "$" + (n / 1e12).toFixed(2) + "T";
-  if (n >= 1e9)  return "$" + (n / 1e9).toFixed(1) + "B";
-  return "$" + (n / 1e6).toFixed(1) + "M";
+  if (n >= 1e12) return sym + (n / 1e12).toFixed(2) + "T";
+  if (n >= 1e9) return sym + (n / 1e9).toFixed(1) + "B";
+  return sym + (n / 1e6).toFixed(1) + "M";
 }
 
-export default function StockModal({ stock, onClose }) {
+export default function StockModal({ stock, dmaPeriod = 200, onClose }) {
   const [news, setNews] = useState(null);
   const [fundamentals, setFundamentals] = useState(null);
 
@@ -71,8 +72,11 @@ export default function StockModal({ stock, onClose }) {
     : "NYSE/Nasdaq";
 
   useEffect(() => {
-    fetchStockNews(stock).then(setNews);
-    fetchFundamentals(stock).then(setFundamentals);
+    let cancelled = false;
+    fetchStockNews(stock).then((n) => !cancelled && setNews(n));
+    fetchFundamentals(stock).then((f) => !cancelled && setFundamentals(f));
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stock.ticker]);
 
   useEffect(() => {
@@ -140,8 +144,8 @@ export default function StockModal({ stock, onClose }) {
           {/* DMA alert */}
           <div className="bg-brand-red-bg border border-brand-red/20 rounded-xl p-4 mb-4">
             <p className="text-sm text-brand-red-dark leading-relaxed">
-              <span className="font-medium">{Math.abs(stock.pctBelow).toFixed(2)}% below 200 DMA</span> — trading
-              at {fmtPrice(stock.price, currency)} vs 200-day avg {fmtPrice(stock.dma200, currency)}.
+              <span className="font-medium">{Math.abs(stock.pctBelow).toFixed(2)}% below {dmaPeriod} DMA</span> — trading
+              at {fmtPrice(stock.price, currency)} vs {dmaPeriod}-day avg {fmtPrice(stock.dma, currency)}.
             </p>
             <div className="mt-3 h-1.5 bg-red-200/30 rounded-full overflow-hidden">
               <div className="h-full bg-brand-red rounded-full" style={{ width: barW + "%" }} />

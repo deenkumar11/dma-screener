@@ -1,8 +1,8 @@
-import { fmtPrice, fmt2, fmtVol } from "../utils/stock";
+import { fmtPrice, fmt2 } from "../utils/stock";
 import { SECTOR_COLORS } from "../data/indices";
 import Sparkline from "./Sparkline";
 
-export default function StockCard({ stock, onClick }) {
+export default function StockCard({ stock, dmaPeriod = 200, onClick }) {
   const displayTicker = stock.ticker.replace(/\.(NS|L|T|SW|PA|DE|AX|TO)$/, "");
   const currency = stock.currency || "USD";
   const isNeg = stock.change < 0;
@@ -21,7 +21,13 @@ export default function StockCard({ stock, onClick }) {
     : "text-red-400";
 
   return (
-    <div className="card group" onClick={() => onClick(stock)}>
+    <div
+      className="card group"
+      role="button"
+      tabIndex={0}
+      onClick={() => onClick(stock)}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick(stock)}
+    >
       {/* Top row — ticker + price */}
       <div className="flex justify-between items-start mb-2">
         <div className="flex-1 min-w-0">
@@ -47,7 +53,7 @@ export default function StockCard({ stock, onClick }) {
       {/* DMA bar */}
       <div className="mt-3">
         <div className="flex justify-between text-xs text-[#888780] mb-1.5">
-          <span>vs 200 DMA ({fmtPrice(stock.dma200, currency)})</span>
+          <span>vs {dmaPeriod} DMA ({fmtPrice(stock.dma, currency)})</span>
           <span className="text-red-400 font-medium">{Math.abs(stock.pctBelow).toFixed(1)}% below</span>
         </div>
         <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
@@ -61,7 +67,8 @@ export default function StockCard({ stock, onClick }) {
       {/* Stats row */}
       <div className="flex gap-3 mt-3 pt-3 border-t border-white/5 flex-wrap">
         {[
-          ["50 DMA",    fmtPrice(stock.dma50, currency),  "text-[#e8e6e1]"],
+          [dmaPeriod === 50 ? "200 DMA" : "50 DMA",
+            fmtPrice(dmaPeriod === 50 ? stock.dma200 : stock.dma50, currency), "text-[#e8e6e1]"],
           ["Vol ratio", volRatio + (volRatio !== "—" ? "x" : ""), "text-[#e8e6e1]"],
           ["P/E",       pe,                                peColor],
           ["EPS (TTM)", eps,                               "text-[#e8e6e1]"],
