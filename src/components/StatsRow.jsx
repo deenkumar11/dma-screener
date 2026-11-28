@@ -25,7 +25,7 @@ export default function StatsRow({ stocks, loading, lastUpdated, totalCount, ind
       <StatBox
         label={`Below ${dmaPeriod} DMA`}
         value={loading ? "…" : stocks.length}
-        sub={`of ${totalCount} ${indexLabel} stocks loaded`}
+        sub={`of ${totalCount} ${indexLabel} constituents`}
         accent
       />
       <StatBox

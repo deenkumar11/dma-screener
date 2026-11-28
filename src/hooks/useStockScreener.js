@@ -20,7 +20,7 @@ export function useStockScreener() {
     setStocks([]);
     setProgress(0);
     setFailedCount(0);
-
+    
     const results = [];
     let done = 0;
     let next = 0;

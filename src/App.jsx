@@ -80,8 +80,7 @@ export default function App() {
             Global DMA Screener
           </h1>
           <p className="text-sm text-[#888780]">
-            Real-time screener across major world indices. Select an index below,
-            then click any stock card for analysis and latest news.
+            Real-time screener across major world indices. Select an index below, then click any stock card for analysis and latest news.
           </p>
         </div>
 
@@ -109,7 +108,7 @@ export default function App() {
           stocks={screenedStocks}
           loading={loading}
           lastUpdated={lastUpdated}
-          totalCount={stocks.length}
+          totalCount={activeIndex.stocks.length}
           indexLabel={activeIndex.label}
           dmaPeriod={dmaPeriod}
         />
@@ -129,7 +128,7 @@ export default function App() {
           <Loader progress={progress} dmaPeriod={dmaPeriod} />
         ) : loadFailed ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3 text-[#888780]">
-            <p className="text-sm">Couldn't load market data for {activeIndex.label}.</p>
+            <p className="text-sm">Couldn't load constituent data for {activeIndex.label}.</p>
             <p className="text-xs text-[#5F5E5A]">Yahoo Finance may be rate-limiting or unreachable. Try again in a moment.</p>
             <button className="btn-ghost" onClick={() => load(activeIndex.stocks)}>Retry</button>
           </div>
@@ -155,6 +154,11 @@ export default function App() {
             <p className="text-xs text-[#5F5E5A] mb-3">
               {activeIndex.flag} {activeIndex.label} — {filtered.length} stock{filtered.length !== 1 ? "s" : ""} below {dmaPeriod} DMA
             </p>
+            {failedCount > 0 && !loading && (
+              <p className="text-xs text-amber-400/80 mb-3">
+                {failedCount.toLocaleString()} symbols did not return enough price history from Yahoo Finance.
+              </p>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {filtered.map((s) => (
                 <StockCard key={s.ticker} stock={s} dmaPeriod={dmaPeriod} onClick={setSelected} />
@@ -173,7 +177,7 @@ export default function App() {
 
       {selected && (
         <StockModal
-          stock={withPeriod.find((s) => s.ticker === selected.ticker) || selected}
+          stock={selected}
           dmaPeriod={dmaPeriod}
           onClose={() => setSelected(null)}
         />

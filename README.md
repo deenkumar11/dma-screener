@@ -2,12 +2,14 @@
 
 A free, real-time stock screener for global indices that identifies stocks trading below their 50-, 100-, or 200-day moving average — with live prices, DMA gap analysis, sparkline charts, and the latest news per stock.
 
+
 **Completely free. No API keys. No login. No cost.**
 
 ---
 
 ## Features
 
+- Complete constituent universes for Nifty 100, Nasdaq 100, S&P 500, FTSE 100, and Nikkei 225; a broad equity list for MSCI World
 - Live 50, 100, and 200 DMA filters — fetches 1 year of daily prices and calculates each simple moving average in real time
 - Sparkline charts — 30-day price trend on every card
 - News per stock — click any card to pull latest headlines from Yahoo Finance
@@ -86,6 +88,10 @@ Edit `src/data/indices.js`:
 { ticker: "ADANIENT.NS", name: "Adani Enterprises", sector: "Infra" },
 ```
 Any `.NS` suffix = NSE stock on Yahoo Finance.
+
+## Refreshing Index Constituents
+
+Run `npm run sync:indices` to regenerate `src/data/full-constituents.json` from the public constituent sources in `scripts/sync-index-constituents.mjs`. This refresh does not require an API key.
 
 ---
 
